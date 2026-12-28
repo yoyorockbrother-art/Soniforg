@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONICFORGE WEB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e17;color:#eef4ff;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263448;padding:12px 0}
+.logo{color:#62e5c3;font-size:20px;font-weight:bold;letter-spacing:2px}
+.tag{color:#8ba0b9;font-size:11px}
+.transport{display:flex;align-items:center;gap:12px;background:#151f2d;padding:15px;border-radius:12px;margin:18px 0}
+button{background:#203044;color:white;border:1px solid #34475f;padding:12px;border-radius:9px;font-weight:bold}
+.play{background:#62e5c3;color:#07130f}
+.bpm{margin-left:auto;text-align:center}
+.bpm button{padding:6px 10px}
+nav{display:flex;gap:7px;overflow:auto;margin-bottom:15px}
+nav button{flex:1}
+nav button.active{background:#16483e;color:#6af0cd}
+.panel{background:#131d2a;border:1px solid #26374b;border-radius:13px;padding:15px;min-height:230px}
+h2{font-size:18px}
+.track{background:#1c2b3b;padding:13px;margin:10px 0;border-radius:8px}
+.track small{color:#91a4ba}
+.clip{height:22px;border-radius:5px;background:#7256a9;margin-top:10px;width:70%}
+.piano{display:flex;gap:4px;margin-top:20px}
+.key{height:110px;flex:1;background:#e7edf5;color:#111;border-radius:0 0 7px 7px}
+footer{color:#7d91aa;font-size:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="logo">SONICFORGE</div>
+<div class="tag">WEB MUSIC STUDIO · BETA</div>
+</div>
+<div>🎧</div>
+</header>
+
+<div class="transport">
+<button class="play" id="play">▶ PLAY</button>
+<button id="stop">■</button>
+<div id="status">STOPPED</div>
+<div class="bpm">
+<button id="minus">−</button>
+<strong id="tempo">92 BPM</strong>
+<button id="plus">+</button>
+</div>
+</div>
+
+<nav>
+<button class="active" data-tab="arrange">Arrange</button>
+<button data-tab="mixer">Mixer</button>
+<button data-tab="keys">Keys</button>
+<button data-tab="sounds">Sounds</button>
+</nav>
+
+<section class="panel" id="content">
+<h2>Arrangement</h2>
+<p class="tag">YOUR MUSIC PROJECT</p>
+<div id="tracks">
+<div class="track">🎤 Lead Vocal <small> AUDIO</small><div class="clip"></div></div>
+<div class="track">🥁 Beat <small> DRUMS</small><div class="clip" style="background:#268e9c"></div></div>
+<div class="track">🎹 808 Bass <small> INSTRUMENT</small><div class="clip" style="background:#a47a35"></div></div>
+</div>
+<button id="add">＋ Add Track</button>
+</section>
+
+<footer>SONICFORGE WEB · FIRST BUILD</footer>
+
+<script>
+let playing=false;
+let bpm=92;
+const status=document.getElementById("status");
+document.getElementById("play").onclick=()=>{
+playing=!playing;
+status.textContent=playing?"PLAYING":"STOPPED";
+document.getElementById("play").textContent=playing?"Ⅱ PAUSE":"▶ PLAY";
+};
+document.getElementById("stop").onclick=()=>{
+playing=false;
+status.textContent="STOPPED";
+document.getElementById("play").textContent="▶ PLAY";
+};
+function showBpm(){document.getElementById("tempo").textContent=bpm+" BPM"}
+document.getElementById("plus").onclick=()=>{bpm=Math.min(240,bpm+1);showBpm()};
+document.getElementById("minus").onclick=()=>{bpm=Math.max(40,bpm-1);showBpm()};
+document.getElementById("add").onclick=()=>{
+const t=document.createElement("div");
+t.className="track";
+t.textContent="🎵 New Track";
+document.getElementById("tracks").appendChild(t);
+};
+document.querySelectorAll("nav button").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+const tab=btn.dataset.tab;
+const panel=document.getElementById("content");
+if(tab==="arrange"){
+panel.innerHTML='<h2>Arrangement</h2><div id="tracks"><div class="track">🎤 Lead Vocal<div class="clip"></div></div><div class="track">🥁 Beat<div class="clip"></div></div></div><button id="add">＋ Add Track</button>';
+document.getElementById("add").onclick=()=>{const t=document.createElement("div");t.className="track";t.textContent="🎵 New Track";document.getElementById("tracks").appendChild(t)};
+}
+if(tab==="mixer")panel.innerHTML='<h2>Mixer</h2><div class="track">🎤 Lead Vocal <input type="range"></div><div class="track">🥁 Beat <input type="range"></div><div class="track">🎹 808 Bass <input type="range"></div>';
+if(tab==="keys")panel.innerHTML='<h2>Keyboard</h2><p class="tag">Instrument keyboard coming soon</p><div class="piano">'+["C","D","E","F","G","A","B","C"].map(n=>'<button class="key">'+n+'</button>').join("")+'</div>';
+if(tab==="sounds")panel.innerHTML='<h2>Sound Library</h2><div class="track">🎹 Basic Synth · Coming soon</div><div class="track">🥁 Drum Kit · Coming soon</div>';
+};
+});
+</script>
+</body>
+</html>
