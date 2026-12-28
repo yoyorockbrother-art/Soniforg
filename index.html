@@ -3,127 +3,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101116">
-<title>SONICFORGE WEB</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202127">
+<title>SONICFORGE Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101116;color:#eee;font-family:Arial,sans-serif;font-size:13px}
-button{background:#292b34;color:#eee;border:1px solid #41434d;border-radius:5px;padding:9px 13px;cursor:pointer}
-button:active{background:#555}
-.top{height:52px;background:#191a20;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
-.logo{font-weight:900;letter-spacing:2px;color:#e4aaff;font-size:16px}
-.transport{display:flex;gap:7px;align-items:center}
-.play{background:#a45bd4;border:0;font-weight:bold}
-.tempo{background:#252630;padding:8px;border-radius:5px}
-.tabs{display:flex;background:#191a20;border-bottom:1px solid #333;overflow:auto}
-.tab{flex:1;min-width:75px;border:0;border-radius:0;background:transparent;padding:13px 5px;color:#aaa}
-.tab.active{color:white;border-bottom:2px solid #bb75ed}
-.toolbar{display:flex;gap:7px;padding:10px;overflow:auto;background:#17181e;border-bottom:1px solid #30313a}
-.workspace{padding:10px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.muted{color:#858692}
-.track{display:flex;min-height:78px;border:1px solid #353640;margin-bottom:7px;background:#1b1c23;border-radius:5px;overflow:hidden}
-.trackinfo{width:125px;flex-shrink:0;padding:10px;border-right:1px solid #393a44}
-.trackname{font-weight:bold;margin-bottom:9px}
-.tracksmall{font-size:10px;color:#92939d}
-.timeline{flex:1;position:relative;min-width:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#30313a calc(25% - 1px),#30313a 25%)}
-.region{position:absolute;top:12px;left:3%;width:43%;height:48px;border-radius:5px;background:#316e9d;border:1px solid #5c9ac7;padding:8px;color:white;font-size:11px;overflow:hidden}
-.region.green{background:#327b60;border-color:#54b18b}
-.region.purple{background:#714b9a;border-color:#a77bce}
-.ruler{display:flex;justify-content:space-around;color:#858692;padding:7px 0 7px 125px;font-size:10px}
-.mixer{display:flex;gap:8px;overflow-x:auto;padding-bottom:15px}
-.channel{min-width:105px;background:#202128;border:1px solid #3a3b44;border-radius:6px;padding:10px;text-align:center}
-.channel h4{margin:3px 0 12px}
-.meter{height:100px;width:8px;background:#383a42;margin:10px auto;border-radius:8px;position:relative}
-.meter:after{content:"";position:absolute;bottom:0;left:0;width:8px;height:65%;background:#69bd8c;border-radius:8px}
-.channel input{width:100%;accent-color:#b879e6}
-.channel small{color:#999}
-.keys{display:grid;grid-template-columns:repeat(14,minmax(22px,1fr));height:180px;overflow:hidden;border:1px solid #555}
-.key{background:#eee;border:1px solid #999;border-radius:0;color:#111;padding:0;position:relative}
-.key.black{background:#252630;color:white;height:110px;margin:0 -12px;z-index:2}
-.sound{display:flex;justify-content:space-between;align-items:center;background:#202128;border:1px solid #393a44;border-radius:6px;padding:15px;margin-bottom:8px}
-.sound span{color:#aaa;font-size:11px}
-.footer{padding:12px;color:#666;text-align:center;border-top:1px solid #333;margin-top:20px}
-@media(min-width:700px){.workspace{padding:20px}.trackinfo{width:165px}.region{width:30%}}
+body{margin:0;background:#17181d;color:#e5e5e8;font:13px Arial,sans-serif}
+button{background:#303139;border:1px solid #444650;color:#eee;padding:7px 10px;border-radius:4px;cursor:pointer}
+button:hover{background:#484955}
+.top{height:48px;background:#25262c;border-bottom:1px solid #42434a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.logo{font-weight:900;letter-spacing:2px;color:#d3a5fa;white-space:nowrap}
+.transport{display:flex;align-items:center;gap:6px}
+.display{background:#111319;border:1px solid #41434b;padding:6px 10px;border-radius:4px;text-align:center;min-width:65px}
+.display strong{display:block;font-size:15px;color:#9ce4b5}
+.display small{font-size:9px;color:#999}
+.play{background:#4a8c69;border-color:#65a781}
+.subbar{height:38px;background:#202127;display:flex;align-items:center;gap:7px;padding:0 10px;border-bottom:1px solid #393a42;overflow-x:auto;white-space:nowrap}
+.subbar span{color:#999;font-size:11px}
+.tabs{height:36px;background:#1c1d22;display:flex;border-bottom:1px solid #41424a}
+.tab{border:0;border-radius:0;background:transparent;padding:0 18px;color:#aaa}
+.tab.active{color:#fff;border-bottom:2px solid #c28cf1}
+.arrange{height:calc(100vh - 122px);min-height:440px;display:flex;flex-direction:column}
+.workspace{flex:1;min-height:0;display:flex;overflow:auto}
+.trackside{width:190px;flex-shrink:0;background:#26272d;border-right:1px solid #4a4b53}
+.trackhead{height:29px;background:#303139;border-bottom:1px solid #4b4c54;padding:7px 9px;color:#aaa;font-size:10px;letter-spacing:1px}
+.track{height:76px;border-bottom:1px solid #42434a;padding:9px;position:relative}
+.track.selected{background:#34303b}
+.trackname{font-weight:bold;margin-bottom:7px}
+.trackmeta{font-size:10px;color:#999}
+.trackbuttons{display:flex;gap:4px;margin-top:6px}
+.trackbuttons button{padding:3px 7px;font-size:10px}
+.trackbuttons button.on{background:#9564b7}
+.timeline{flex:1;min-width:560px;background:#1d1e24;overflow:hidden}
+.ruler{height:29px;display:grid;grid-template-columns:repeat(8,1fr);background:#303139;border-bottom:1px solid #55565f}
+.ruler div{padding:7px 5px;border-left:1px solid #55565f;color:#aaa;font-size:10px}
+.lane{height:76px;position:relative;border-bottom:1px solid #41424a;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#34353e calc(12.5% - 1px),#34353e 12.5%)}
+.clip{position:absolute;top:9px;height:56px;border-radius:5px;padding:8px;font-size:11px;overflow:hidden;border:1px solid #71a7d1;background:#315d80;color:#f3f6fa;min-width:65px}
+.clip.green{background:#326b55;border-color:#6cb991}
+.clip.purple{background:#64467c;border-color:#aa80cc}
+.clip.orange{background:#8a5835;border-color:#dba06e}
+.wave{height:19px;margin-top:6px;display:flex;align-items:center;gap:2px}
+.wave i{display:block;width:3px;background:#d7e6f3;border-radius:2px}
+.editor{height:155px;flex-shrink:0;background:#24252b;border-top:1px solid #55565e}
+.editorhead{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #41424a}
+.editorbody{padding:12px;color:#aaa}
+.gridnotes{height:75px;display:flex;gap:3px;align-items:end}
+.gridnotes i{display:block;height:20px;width:45px;background:#77569a;border:1px solid #b08bd1;border-radius:2px}
+.bottom{height:27px;background:#202127;color:#888;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px}
+@media(max-width:600px){
+ .top{padding:0 7px}.logo{font-size:12px;letter-spacing:1px}
+ .display{min-width:49px;padding:5px}.display strong{font-size:12px}
+ .transport{gap:3px}.transport button{padding:6px}
+ .trackside{width:145px}.track{padding:7px}
+ .trackname{font-size:12px}
+ .editor{height:140px}
+}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="logo">◈ SONICFORGE</div>
  <div class="transport">
-  <span class="tempo">BPM <b id="bpm">120</b></span>
+  <div class="display"><small>TEMPO</small><strong id="bpm">120</strong></div>
+  <div class="display"><small>POSITION</small><strong id="position">001.01</strong></div>
   <button onclick="changeBpm(-1)">−</button>
   <button onclick="changeBpm(1)">+</button>
-  <button class="play" id="play" onclick="togglePlay()">▶</button>
+  <button onclick="stop()">■</button>
+  <button class="play" id="play" onclick="toggle()">▶</button>
  </div>
 </header>
-<nav class="tabs">
- <button class="tab active" onclick="show('arrange',this)">Arrange</button>
- <button class="tab" onclick="show('mixer',this)">Mixer</button>
- <button class="tab" onclick="show('keys',this)">Piano Roll</button>
- <button class="tab" onclick="show('sounds',this)">Library</button>
-</nav>
-<div class="toolbar">
- <button onclick="addTrack()">＋ Track</button>
- <button onclick="addRegion()">＋ Region</button>
- <button onclick="alert('Snap: 1 bar')">Snap: Bar</button>
- <button onclick="alert('Loop mode selected')">Loop</button>
- <button onclick="alert('Metronome setting')">Metronome</button>
+<div class="subbar">
+ <span>PROJECT: UNTITLED</span>
+ <span>│</span><span>4/4</span>
+ <span>│</span><span>SNAP: BAR</span>
+ <span>│</span><button onclick="addTrack()">＋ TRACK</button>
+ <button onclick="addClip()">＋ REGION</button>
+ <button onclick="alert('Record engine is planned for the next stage')">● REC</button>
 </div>
-<main class="workspace" id="workspace">
- <div class="sectionhead"><b>ARRANGE · TRACKS</b><span class="muted">Project 01</span></div>
- <div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
- <div id="tracks">
-  <div class="track"><div class="trackinfo"><div class="trackname">01 · Drums</div><div class="tracksmall">DRUM MACHINE</div></div><div class="timeline"><div class="region">Drum Pattern</div></div></div>
-  <div class="track"><div class="trackinfo"><div class="trackname">02 · Bass</div><div class="tracksmall">INSTRUMENT</div></div><div class="timeline"><div class="region green">Bass Line</div></div></div>
-  <div class="track"><div class="trackinfo"><div class="trackname">03 · Synth</div><div class="tracksmall">INSTRUMENT</div></div><div class="timeline"><div class="region purple">Synth Melody</div></div></div>
-  <div class="track"><div class="trackinfo"><div class="trackname">04 · Vocals</div><div class="tracksmall">AUDIO</div></div><div class="timeline"></div></div>
+<nav class="tabs">
+ <button class="tab active" onclick="panel('arrange',this)">Arrange</button>
+ <button class="tab" onclick="panel('mixer',this)">Mixer</button>
+ <button class="tab" onclick="panel('piano',this)">Piano Roll</button>
+ <button class="tab" onclick="panel('library',this)">Library</button>
+</nav>
+<div class="arrange" id="main">
+ <div class="workspace">
+  <aside class="trackside">
+   <div class="trackhead">TRACKS · INSPECTOR</div>
+   <div id="tracklist">
+    <div class="track selected"><div class="trackname">▣  Drums</div><div class="trackmeta">DRUM MACHINE · MIDI</div><div class="trackbuttons"><button onclick="toggleBtn(this)">M</button><button onclick="toggleBtn(this)">S</button><button>⚙</button></div></div>
+    <div class="track"><div class="trackname">♫  Bass</div><div class="trackmeta">SYNTH BASS · MIDI</div><div class="trackbuttons"><button onclick="toggleBtn(this)">M</button><button onclick="toggleBtn(this)">S</button><button>⚙</button></div></div>
+    <div class="track"><div class="trackname">♫  Synth</div><div class="trackmeta">SOFTWARE INSTRUMENT</div><div class="trackbuttons"><button onclick="toggleBtn(this)">M</button><button onclick="toggleBtn(this)">S</button><button>⚙</button></div></div>
+    <div class="track"><div class="trackname">🎙  Vocals</div><div class="trackmeta">AUDIO TRACK</div><div class="trackbuttons"><button onclick="toggleBtn(this)">M</button><button onclick="toggleBtn(this)">S</button><button>⚙</button></div></div>
+   </div>
+  </aside>
+  <section class="timeline">
+   <div class="ruler"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></div>
+   <div id="lanes">
+    <div class="lane"><div class="clip" style="left:1%;width:23%">Drum Pattern<div class="wave" id="wave1"></div></div><div class="clip" style="left:26%;width:23%">Drum Pattern</div></div>
+    <div class="lane"><div class="clip green" style="left:1%;width:35%">Bass Line</div></div>
+    <div class="lane"><div class="clip purple" style="left:1%;width:23%">Synth Melody</div><div class="clip purple" style="left:51%;width:23%">Synth 02</div></div>
+    <div class="lane"><div class="clip orange" style="left:1%;width:48%">Vocal Region</div></div>
+   </div>
+  </section>
  </div>
-</main>
-<div class="footer">SONICFORGE WEB · MUSIC PRODUCTION STUDIO</div>
+ <section class="editor">
+  <div class="editorhead"><b>EDITOR</b><span class="muted">Region · Notes · Automation</span><button onclick="alert('Detailed editor is coming in the next stage')">Expand ↗</button></div>
+  <div class="editorbody">Select a region to edit its contents.<div class="gridnotes"><i></i><i style="margin-bottom:20px"></i><i style="margin-bottom:35px"></i><i style="margin-bottom:12px"></i><i style="margin-bottom:25px"></i></div></div>
+ </section>
+</div>
+<div class="bottom"><span>SONICFORGE ENGINE · UI PREVIEW</span><span>44.1 kHz · STEREO</span></div>
 <script>
-let bpm=120,playing=false,trackCount=4,regionCount=0;
+let bpm=120,playing=false,bar=1,timer=null,trackNo=4,clipNo=0;
 function changeBpm(n){bpm=Math.max(40,Math.min(300,bpm+n));document.getElementById('bpm').textContent=bpm}
-function togglePlay(){playing=!playing;document.getElementById('play').textContent=playing?'■':'▶'}
+function toggle(){if(playing){stop();return}playing=true;document.getElementById('play').textContent='Ⅱ';timer=setInterval(()=>{bar=bar>=8?1:bar+1;document.getElementById('position').textContent=String(bar).padStart(3,'0')+'.01'},60000/bpm)}
+function stop(){playing=false;clearInterval(timer);document.getElementById('play').textContent='▶';bar=1;document.getElementById('position').textContent='001.01'}
+function toggleBtn(b){b.classList.toggle('on')}
 function addTrack(){
- trackCount++;
- let d=document.createElement('div');d.className='track';
- d.innerHTML='<div class="trackinfo"><div class="trackname">'+String(trackCount).padStart(2,'0')+' · New Track</div><div class="tracksmall">SOFTWARE INSTRUMENT</div></div><div class="timeline"></div>';
- document.getElementById('tracks').appendChild(d);
+ trackNo++;
+ let name=prompt('Track name?','New Track');if(!name)return;
+ let t=document.createElement('div');t.className='track';
+ t.innerHTML='<div class="trackname">♫ '+name.replace(/[<>]/g,'')+'</div><div class="trackmeta">SOFTWARE INSTRUMENT</div><div class="trackbuttons"><button onclick="toggleBtn(this)">M</button><button onclick="toggleBtn(this)">S</button><button>⚙</button></div>';
+ document.getElementById('tracklist').appendChild(t);
+ let lane=document.createElement('div');lane.className='lane';document.getElementById('lanes').appendChild(lane);
 }
-function addRegion(){
- let timelines=document.querySelectorAll('.timeline');
- if(!timelines.length)return;
- regionCount++;
- let r=document.createElement('div');r.className='region';
- r.style.left=(3+(regionCount%4)*12)+'%';
- r.textContent='New Region '+regionCount;
- timelines[timelines.length-1].appendChild(r);
+function addClip(){
+ let lanes=document.querySelectorAll('.lane');if(!lanes.length)return;
+ clipNo++;let c=document.createElement('div');c.className='clip purple';
+ c.style.left=(2+(clipNo%3)*25)+'%';c.style.width='22%';c.textContent='New Region '+clipNo;
+ lanes[lanes.length-1].appendChild(c);
 }
-function show(page,btn){
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');
- let w=document.getElementById('workspace');
- if(page==='arrange'){location.reload();return}
- if(page==='mixer'){
- w.innerHTML='<div class="sectionhead"><b>MIXER · CHANNEL STRIPS</b><span class="muted">MASTER</span></div><div class="mixer">'+
- ['DRUMS','BASS','SYNTH','VOCALS','MASTER'].map((x,i)=>'<div class="channel"><small>CHANNEL '+(i+1)+'</small><h4>'+x+'</h4><div class="meter"></div><input type="range" min="0" max="100" value="75"><p><small>VOLUME</small></p><input type="range" min="0" max="100" value="50"><p><small>PAN</small></p><button onclick="this.style.background=this.style.background?\'\':\'#754a91\'">MUTE</button> <button onclick="this.style.background=this.style.background?\'\':\'#377b5a\'">SOLO</button></div>').join('')+'</div>';
- }
- if(page==='keys'){
- w.innerHTML='<div class="sectionhead"><b>PIANO ROLL</b><span class="muted">MIDI EDITOR</span></div><p class="muted">Keyboard preview · Sound engine coming in the next stage</p><div class="keys">'+Array.from({length:14},(_,i)=>'<button class="key" onclick="note('+i+')"></button>').join('')+'</div><p>Notes · Velocity · Quantize</p><button onclick="alert(\'MIDI editor is coming in the next stage\')">＋ Add MIDI Note</button>';
- }
- if(page==='sounds'){
- w.innerHTML='<div class="sectionhead"><b>SOUND LIBRARY</b><span class="muted">BROWSER</span></div>'+['Grand Piano','Analog Synth','Deep Bass','Drum Kit','Ambient Pad','Electric Keys'].map(x=>'<div class="sound"><div><b>'+x+'</b><br><span>Instrument preset</span></div><button onclick="alert(\''+x+' selected\')">SELECT</button></div>').join('');
- }
-}
-function note(i){
- if(!window.audioCtx)window.audioCtx=new (window.AudioContext||window.webkitAudioContext)();
- let ctx=window.audioCtx,o=ctx.createOscillator(),g=ctx.createGain();
- o.frequency.value=261.63*Math.pow(2,i/12);
- g.gain.setValueAtTime(.15,ctx.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
- o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5);
+function panel(p,b){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ if(p==='arrange'){location.reload();return}
+ let m=document.getElementById('main');
+ if(p==='mixer')m.innerHTML='<div style="padding:16px"><h3>◈ MIXER</h3><div style="display:flex;gap:9px;overflow:auto;height:300px">'+['DRUMS','BASS','SYNTH','VOCALS','MASTER'].map(x=>'<div style="min-width:110px;background:#292a31;padding:12px;text-align:center;border:1px solid #494a54;border-radius:5px"><b>'+x+'</b><div style="height:130px;display:flex;justify-content:center;align-items:center"><input type="range" orient="vertical" style="accent-color:#c18aeb" /></div><button onclick="toggleBtn(this)">MUTE</button><button onclick="toggleBtn(this)">SOLO</button><p style="color:#999">Volume · Pan</p></div>').join('')+'</div></div>';
+ if(p==='piano')m.innerHTML='<div style="padding:16px"><h3>PIANO ROLL · MIDI EDITOR</h3><p style="color:#999">MIDI note editing workspace preview</p><div style="height:250px;overflow:auto;background:repeating-linear-gradient(0deg,#25262d 0,#25262d 29px,#44454e 30px),repeating-linear-gradient(90deg,transparent 0,transparent 49px,#44454e 50px)"></div><p>Note · Velocity · Quantize</p><button onclick="alert(\'MIDI note editor is planned next\')">＋ ADD NOTE</button></div>';
+ if(p==='library')m.innerHTML='<div style="padding:16px"><h3>SOUND LIBRARY</h3>'+['Grand Piano','Analog Synth','Deep Bass','Drum Kit','Ambient Pad','Electric Keys'].map(x=>'<div style="padding:15px;margin:8px 0;background:#292a31;border:1px solid #444;border-radius:5px">'+x+' <button style="float:right" onclick="alert(\'Instrument engine planned next\')">LOAD</button></div>').join('')+'</div>';
 }
 </script>
 </body>
